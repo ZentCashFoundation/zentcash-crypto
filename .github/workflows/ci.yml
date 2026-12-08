@@ -18,8 +18,13 @@ jobs:
     - uses: actions/checkout@v4
     - name: Create Build Directory
       run: mkdir build
-    - name: Execute CMake Process (Linux & OSX)
-      if: matrix.os != 'windows-2022'
+    - name: Execute CMake Process (Linux)
+      if: matrix.os == 'ubuntu-22.04'
+      run: |
+        cd build
+        cmake ..
+    - name: Execute CMake Process (macOS)
+      if: matrix.os == 'macos-latest'
       run: |
         cd build
         cmake ..
@@ -28,8 +33,13 @@ jobs:
       run: |
         cd build
         cmake -G "Visual Studio 17 2022" -A x64 ..
-    - name: Build Project (Linux & OSX)
-      if: matrix.os != 'windows-2022'
+    - name: Build Project (Linux)
+      if: matrix.os == 'ubuntu-22.04'
+      run: |
+        cd build
+        make
+    - name: Build Project (macOS)
+      if: matrix.os == 'macos-latest'
       run: |
         cd build
         make
@@ -38,8 +48,13 @@ jobs:
       run: |
         cd build
         cmake --build . --config Release -- /m
-    - name: Test Cryptography (Linux & OSX)
-      if: matrix.os != 'windows-2022'
+    - name: Test Cryptography (Linux)
+      if: matrix.os == 'ubuntu-22.04'
+      run: |
+        cd build
+        ./cryptotest
+    - name: Test Cryptography (macOS)
+      if: matrix.os == 'macos-latest'
       run: |
         cd build
         ./cryptotest
