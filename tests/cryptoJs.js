@@ -134,7 +134,7 @@ describe('Cryptography', () => {
 
       const results = []
 
-      for (var i = 0; i < treeBranch.size(); i++) {
+      for (let i = 0; i < treeBranch.size(); i++) {
         results.push(treeBranch.get(i))
       }
 
@@ -381,7 +381,7 @@ describe('Cryptography', () => {
           const keys = ZentCashCrypto.calculateMultisigPrivateKeys(party1.spend.secretKey, [party2.spend.publicKey, party3.spend.publicKey].toVectorString())
 
           const tmp = []
-          for (var i = 0; i < keys.size(); i++) {
+          for (let i = 0; i < keys.size(); i++) {
             tmp.push(keys.get(i))
           }
 
@@ -407,7 +407,7 @@ describe('Cryptography', () => {
           const keys = ZentCashCrypto.calculateMultisigPrivateKeys(party2.spend.secretKey, [party3.spend.publicKey, party1.spend.publicKey].toVectorString())
 
           const tmp = []
-          for (var i = 0; i < keys.size(); i++) {
+          for (let i = 0; i < keys.size(); i++) {
             tmp.push(keys.get(i))
           }
 
@@ -433,7 +433,7 @@ describe('Cryptography', () => {
           const keys = ZentCashCrypto.calculateMultisigPrivateKeys(party3.spend.secretKey, [party1.spend.publicKey, party2.spend.publicKey].toVectorString())
 
           const tmp = []
-          for (var i = 0; i < keys.size(); i++) {
+          for (let i = 0; i < keys.size(); i++) {
             tmp.push(keys.get(i))
           }
 

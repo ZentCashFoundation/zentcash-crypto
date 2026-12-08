@@ -49,40 +49,10 @@ jobs:
         cd build
         cmake --build . --config Release -- /m
     - name: Test Cryptography (Linux)
-      id: cryptotest_linux
       if: matrix.os == 'ubuntu-22.04'
       run: |
         cd build
         ./cryptotest
-    # --- TEMPORAL: diagnostico del fallo de cn_lite_slow_hash_v1 en Linux. Quitar al terminar. ---
-    - name: Diag - variantes de compilacion (Linux)
-      if: failure() && steps.cryptotest_linux.outcome == 'failure'
-      continue-on-error: true
-      run: |
-        sudo apt-get update -qq || true
-        sudo apt-get install -y -qq gcc-10 g++-10 gcc-12 g++-12 clang >/dev/null 2>&1 || true
-        run_variant() {
-          name="$1"; shift
-          dir="build_diag_$name"
-          rm -rf "$dir"; mkdir "$dir"
-          if ( cd "$dir" && cmake -Wno-dev "$@" .. > cmake.log 2>&1 && make -j"$(nproc)" > make.log 2>&1 ); then
-            if ( cd "$dir" && ./cryptotest > test.log 2>&1 ); then
-              echo "[$name] PASA"
-            else
-              echo "[$name] FALLA"
-              grep -E '^(Expected|Actual)' "$dir/test.log" || tail -n 3 "$dir/test.log"
-            fi
-          else
-            echo "[$name] no compila"
-            tail -n 5 "$dir/make.log" 2>/dev/null || tail -n 5 "$dir/cmake.log"
-          fi
-        }
-        if command -v gcc-10 >/dev/null; then run_variant gcc10 -DCMAKE_C_COMPILER=gcc-10 -DCMAKE_CXX_COMPILER=g++-10; else echo "[gcc10] no disponible"; fi
-        if command -v gcc-12 >/dev/null; then run_variant gcc12 -DCMAKE_C_COMPILER=gcc-12 -DCMAKE_CXX_COMPILER=g++-12; else echo "[gcc12] no disponible"; fi
-        if command -v clang >/dev/null; then run_variant clang -DCMAKE_C_COMPILER=clang -DCMAKE_CXX_COMPILER=clang++; else echo "[clang] no disponible"; fi
-        run_variant gcc11_no_strict_aliasing -DCMAKE_C_FLAGS=-fno-strict-aliasing -DCMAKE_CXX_FLAGS=-fno-strict-aliasing
-        run_variant gcc11_O2 -DCMAKE_BUILD_TYPE=RelWithDebInfo
-    # --- FIN DIAGNOSTICO TEMPORAL ---
     - name: Test Cryptography (macOS)
       if: matrix.os == 'macos-latest'
       run: |

@@ -164,7 +164,7 @@ if (NOT BUILD_JS AND NOT BUILD_WASM)
     endif()
 
     ## Setting up RELEASE flags
-    set(RELEASE_FLAGS "-Ofast -DNDEBUG -Wno-unused-variable")
+    set(RELEASE_FLAGS "-Ofast -fno-strict-aliasing -DNDEBUG -Wno-unused-variable")
 
     if(NOT APPLE)
       # There is a clang bug that does not allow to compile code that uses AES-NI intrinsics if -flto is enabled
