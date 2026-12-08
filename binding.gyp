@@ -113,8 +113,7 @@
                 '-fexceptions',
               ],
               'CLANG_CXX_LIBRARY': 'libc++',
-              'CLANG_CXX_LANGUAGE_STANDARD':'c++17',
-              'MACOSX_DEPLOYMENT_TARGET': '10.7'
+              'MACOSX_DEPLOYMENT_TARGET': '11.0'
             }
           }
         ],
@@ -139,7 +138,7 @@
                     "RuntimeTypeInfo": "false",
                     "ExceptionHandling": "0",
                     "AdditionalOptions": [
-                      "/EHsc -D_WIN32_WINNT=0x0501 /bigobj /MP /W3 /D_CRT_SECURE_NO_WARNINGS /wd4996 /wd4345 /D_WIN32_WINNT=0x0600 /DWIN32_LEAN_AND_MEAN /DGTEST_HAS_TR1_TUPLE=0 /D_VARIADIC_MAX=8 /D__SSE4_1__"
+                      "/EHsc /bigobj /MP /W3 /D_CRT_SECURE_NO_WARNINGS /wd4996 /wd4345 /D_WIN32_WINNT=0x0A00 /DWIN32_LEAN_AND_MEAN /DGTEST_HAS_TR1_TUPLE=0 /D_VARIADIC_MAX=8 /D__SSE4_1__"
                     ]
                   },
                   "VCLibrarianTool": {

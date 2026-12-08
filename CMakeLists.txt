@@ -1,9 +1,9 @@
 # Copyright (c) 2012-2017, The CryptoNote developers, The Bytecoin developers
-# Copyright (c) 2018-2019, The Zent Cash Developers
+# Copyright (c) 2018-2027, The Zent Cash Developers
 #
 # Please see the included LICENSE file for more information.
 
-cmake_minimum_required(VERSION 2.8)
+cmake_minimum_required(VERSION 3.10)
 
 find_program(CCACHE_PROGRAM ccache)
 if(CCACHE_PROGRAM)
