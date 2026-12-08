@@ -49,10 +49,44 @@ jobs:
         cd build
         cmake --build . --config Release -- /m
     - name: Test Cryptography (Linux)
+      id: cryptotest_linux
       if: matrix.os == 'ubuntu-22.04'
       run: |
         cd build
         ./cryptotest
+    # --- TEMPORAL: diagnostico del fallo de cn_lite_slow_hash_v1 en Linux. Quitar al terminar. ---
+    - name: Diag - compilador y CPU (Linux)
+      if: failure() && steps.cryptotest_linux.outcome == 'failure'
+      continue-on-error: true
+      run: |
+        gcc --version | head -n 1
+        grep -m1 'model name' /proc/cpuinfo
+        grep -m1 -o -w -E 'aes|avx2|avx512f' /proc/cpuinfo | sort -u
+    - name: Diag 1 - AES por software (Linux)
+      if: failure() && steps.cryptotest_linux.outcome == 'failure'
+      continue-on-error: true
+      run: |
+        cd build
+        ZENTCASH_USE_SOFTWARE_AES=1 ./cryptotest
+    - name: Diag 2 - NO_AES (Linux)
+      if: failure() && steps.cryptotest_linux.outcome == 'failure'
+      continue-on-error: true
+      run: |
+        mkdir build_noaes
+        cd build_noaes
+        cmake -DNO_AES=ON ..
+        make -j$(nproc)
+        ./cryptotest
+    - name: Diag 3 - sin march=native (Linux)
+      if: failure() && steps.cryptotest_linux.outcome == 'failure'
+      continue-on-error: true
+      run: |
+        mkdir build_x86_64
+        cd build_x86_64
+        cmake -DARCH=x86-64 ..
+        make -j$(nproc)
+        ./cryptotest
+    # --- FIN DIAGNOSTICO TEMPORAL ---
     - name: Test Cryptography (macOS)
       if: matrix.os == 'macos-latest'
       run: |
