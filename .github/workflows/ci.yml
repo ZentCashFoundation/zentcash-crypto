@@ -72,6 +72,9 @@ jobs:
         os: [ubuntu-latest, macos-latest, windows-2022]
         node: ['20', '22', '24']
     name: ${{ matrix.os }} - Node ${{ matrix.node }} Test
+    permissions:
+      contents: write
+      id-token: write
     steps:
     - uses: actions/checkout@v4
     - uses: actions/setup-node@v4
@@ -88,10 +91,11 @@ jobs:
       run: |
         npm install -g prebuild
         prebuild -r node -t 20.0.0 -t 22.0.0 -t 24.0.0 -u ${{ secrets.GITHUB_TOKEN }}
+    - name: Update npm (trusted publishing requires npm >= 11.5.1)
+      if: matrix.node == '20' && matrix.os == 'ubuntu-latest' && github.event_name == 'release' && github.repository == 'ZentCashFoundation/zentcash-crypto'
+      run: npm install -g npm@11
     - name: Publish to NPM
       if: matrix.node == '20' && matrix.os == 'ubuntu-latest' && github.event_name == 'release' && github.repository == 'ZentCashFoundation/zentcash-crypto'
-      env:
-        NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
       run: npm publish
 
   js_build:
