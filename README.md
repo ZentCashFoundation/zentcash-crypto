@@ -9,9 +9,6 @@
 #### Master Build Status
 [![Build Status](https://github.com/ZentCashFoundation/zentcash-crypto/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/ZentCashFoundation/zentcash-crypto/actions/workflows/ci.yml)
 
-#### Development Build Status
-[![Build Status](https://github.com/ZentCashFoundation/zentcash-crypto/actions/workflows/ci.yml/badge.svg?branch=dev)](https://github.com/ZentCashFoundation/zentcash-crypto/actions/workflows/ci.yml)
-
 This repository contains the necessary files to compile the cryptography library used within [Zent Cash](https://zent.cash) as a standalone library that can be included in various other projects in a variety of development environments, including:
 
 * Node.js >= 20.x
