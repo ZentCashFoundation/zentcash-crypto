@@ -14,7 +14,7 @@
 
 This repository contains the necessary files to compile the cryptography library used within [Zent Cash](https://zent.cash) as a standalone library that can be included in various other projects in a variety of development environments, including:
 
-* Node.js >= 6.x
+* Node.js >= 20.x
 * C++
 * C# (via C++ shared library & P/Invoke)
 * Native Javascript
@@ -24,18 +24,8 @@ This repository contains the necessary files to compile the cryptography library
 
 ### Dependencies
 
-* [Node.js](https://nodejs.org) >= +6.x LTS (or Node v11)
-
-#### Windows
-
-##### Prerequisites
-
-Read very careful if you want this to work right the first time.
-
-1) Open a *Windows Powershell* console as **Administrator**
-2) Run the command: `npm install -g windows-build-tools --vs2015`
-   ***This will take a while. Sit tight.***
-   
+* [Node.js](https://nodejs.org) >= +20.x LTS (or Node v22)
+* 
 #### Linux
 
 ### Installation
@@ -87,12 +77,6 @@ wget -O - https://apt.llvm.org/llvm-snapshot.gpg.key | sudo apt-key add -
 ```
 
 You need to modify the below command for your version of ubuntu - see https://apt.llvm.org/
-
-* Ubuntu 14.04 (Trusty)
-- `sudo add-apt-repository "deb https://apt.llvm.org/trusty/ llvm-toolchain-trusty 6.0 main"`
-
-* Ubuntu 16.04 (Xenial)
-- `sudo add-apt-repository "deb https://apt.llvm.org/xenial/ llvm-toolchain-xenial 6.0 main"`
 
 * Ubuntu 18.04 (Bionic)
 - `sudo add-apt-repository "deb https://apt.llvm.org/bionic/ llvm-toolchain-bionic 6.0 main"`
@@ -222,7 +206,7 @@ Hi Zent Cash contributor, thanks for forking and sending back Pull Requests. Ext
 ```
 // Copyright (c) 2012-2017, The CryptoNote developers, The Bytecoin developers
 // Copyright (c) 2014-2018, The Monero Project
-// Copyright (c) 2023, The Zent Cash Developers
+// Copyright (c) 2018 - 2027, The Zent Cash Developers
 //
 // Please see the included LICENSE file for more information.
 ```
