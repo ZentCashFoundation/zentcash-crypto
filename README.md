@@ -55,11 +55,9 @@ However, if you wish to create *portable* binaries that can be shared between sy
 ##### Ubuntu, using GCC
 
 ```bash
-sudo add-apt-repository ppa:ubuntu-toolchain-r/test -y
 sudo apt-get update
-sudo apt-get install aptitude -y
-sudo aptitude install -y build-essential git cmake
-git clone -b master --single-branch https://github.com/ZentCashFoundation/zentcash-crypto
+sudo apt-get install -y build-essential git cmake
+git clone --recursive https://github.com/ZentCashFoundation/zentcash-crypto
 cd zentcash-crypto
 mkdir build
 cd build
