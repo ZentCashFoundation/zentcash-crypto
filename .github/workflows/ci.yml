@@ -93,3 +93,40 @@ jobs:
       env:
         NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
       run: npm publish
+
+  js_build:
+    runs-on: ubuntu-22.04
+    name: ubuntu-22.04 - Native Javascript & WASM Test
+    steps:
+    - uses: actions/checkout@v4
+      with:
+        submodules: true
+    - uses: actions/setup-python@v5
+      name: Set up Python
+      with:
+        python-version: '3.12'
+    - uses: actions/setup-node@v4
+      name: Set up Node
+      with:
+        node-version: '20'
+    - name: Check Java
+      run: java -version
+    - name: Install Dependencies
+      run: npm install --ignore-scripts
+    - name: Build Native Javascript & WASM
+      run: |
+        unset EMSDK
+        bash ./build_js.sh
+    - name: Check Build Outputs
+      run: |
+        test -f jsbuild/zentcash-crypto.js
+        test -f jsbuild/zentcash-crypto-wasm.js
+    - name: Execute Javascript Unit Tests
+      run: npm run testJS
+    - uses: actions/upload-artifact@v4
+      name: Upload Javascript & WASM Builds
+      with:
+        name: zentcash-crypto-js-wasm
+        path: |
+          jsbuild/zentcash-crypto.js
+          jsbuild/zentcash-crypto-wasm.js
