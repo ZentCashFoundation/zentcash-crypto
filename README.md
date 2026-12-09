@@ -129,9 +129,12 @@ You will need the following packages: CMake (3.10 or higher), make, and git.
 ### Compiling
 
 ```bash
-sudo apt install python-is-python3
+sudo apt-get install python-is-python3 default-jre
 git clone https://github.com/ZentCashFoundation/zentcash-crypto
 cd zentcash-crypto
+cd emsdk
+./emsdk install latest
+./emsdk activate latest
 sudo bash ./build_js.sh
 ```
 
