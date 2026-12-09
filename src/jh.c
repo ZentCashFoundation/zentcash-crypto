@@ -21,6 +21,14 @@
 /*typedef unsigned long long uint64;*/
 typedef uint64_t uint64;
 
+/* Lectura de 64 bits sin violar strict aliasing ni requerir alineacion */
+static inline uint64 jh_load64(const unsigned char *p)
+{
+    uint64 v;
+    memcpy(&v, p, sizeof(v));
+    return v;
+}
+
 /*define data alignment for different C compilers*/
 #if defined(__GNUC__)
 #define DATA_ALIGN16(x) x __attribute__((aligned(16)))
@@ -240,8 +248,8 @@ static void E8(hashState *state)
                state->x[3][i],
                state->x[5][i],
                state->x[7][i],
-               ((uint64 *)E8_bitslice_roundconstant[roundnumber + 0])[i],
-               ((uint64 *)E8_bitslice_roundconstant[roundnumber + 0])[i + 2]);
+               jh_load64(E8_bitslice_roundconstant[roundnumber + 0] + 8 * i),
+               jh_load64(E8_bitslice_roundconstant[roundnumber + 0] + 8 * (i + 2)));
             L(state->x[0][i],
               state->x[2][i],
               state->x[4][i],
@@ -267,8 +275,8 @@ static void E8(hashState *state)
                state->x[3][i],
                state->x[5][i],
                state->x[7][i],
-               ((uint64 *)E8_bitslice_roundconstant[roundnumber + 1])[i],
-               ((uint64 *)E8_bitslice_roundconstant[roundnumber + 1])[i + 2]);
+               jh_load64(E8_bitslice_roundconstant[roundnumber + 1] + 8 * i),
+               jh_load64(E8_bitslice_roundconstant[roundnumber + 1] + 8 * (i + 2)));
             L(state->x[0][i],
               state->x[2][i],
               state->x[4][i],
@@ -294,8 +302,8 @@ static void E8(hashState *state)
                state->x[3][i],
                state->x[5][i],
                state->x[7][i],
-               ((uint64 *)E8_bitslice_roundconstant[roundnumber + 2])[i],
-               ((uint64 *)E8_bitslice_roundconstant[roundnumber + 2])[i + 2]);
+               jh_load64(E8_bitslice_roundconstant[roundnumber + 2] + 8 * i),
+               jh_load64(E8_bitslice_roundconstant[roundnumber + 2] + 8 * (i + 2)));
             L(state->x[0][i],
               state->x[2][i],
               state->x[4][i],
@@ -321,8 +329,8 @@ static void E8(hashState *state)
                state->x[3][i],
                state->x[5][i],
                state->x[7][i],
-               ((uint64 *)E8_bitslice_roundconstant[roundnumber + 3])[i],
-               ((uint64 *)E8_bitslice_roundconstant[roundnumber + 3])[i + 2]);
+               jh_load64(E8_bitslice_roundconstant[roundnumber + 3] + 8 * i),
+               jh_load64(E8_bitslice_roundconstant[roundnumber + 3] + 8 * (i + 2)));
             L(state->x[0][i],
               state->x[2][i],
               state->x[4][i],
@@ -348,8 +356,8 @@ static void E8(hashState *state)
                state->x[3][i],
                state->x[5][i],
                state->x[7][i],
-               ((uint64 *)E8_bitslice_roundconstant[roundnumber + 4])[i],
-               ((uint64 *)E8_bitslice_roundconstant[roundnumber + 4])[i + 2]);
+               jh_load64(E8_bitslice_roundconstant[roundnumber + 4] + 8 * i),
+               jh_load64(E8_bitslice_roundconstant[roundnumber + 4] + 8 * (i + 2)));
             L(state->x[0][i],
               state->x[2][i],
               state->x[4][i],
@@ -375,8 +383,8 @@ static void E8(hashState *state)
                state->x[3][i],
                state->x[5][i],
                state->x[7][i],
-               ((uint64 *)E8_bitslice_roundconstant[roundnumber + 5])[i],
-               ((uint64 *)E8_bitslice_roundconstant[roundnumber + 5])[i + 2]);
+               jh_load64(E8_bitslice_roundconstant[roundnumber + 5] + 8 * i),
+               jh_load64(E8_bitslice_roundconstant[roundnumber + 5] + 8 * (i + 2)));
             L(state->x[0][i],
               state->x[2][i],
               state->x[4][i],
@@ -402,8 +410,8 @@ static void E8(hashState *state)
                state->x[3][i],
                state->x[5][i],
                state->x[7][i],
-               ((uint64 *)E8_bitslice_roundconstant[roundnumber + 6])[i],
-               ((uint64 *)E8_bitslice_roundconstant[roundnumber + 6])[i + 2]);
+               jh_load64(E8_bitslice_roundconstant[roundnumber + 6] + 8 * i),
+               jh_load64(E8_bitslice_roundconstant[roundnumber + 6] + 8 * (i + 2)));
             L(state->x[0][i],
               state->x[2][i],
               state->x[4][i],
@@ -430,14 +438,14 @@ static void F8(hashState *state)
 
     /*xor the 512-bit message with the fist half of the 1024-bit hash state*/
     for (i = 0; i < 8; i++)
-        state->x[i >> 1][i & 1] ^= ((uint64 *)state->buffer)[i];
+        state->x[i >> 1][i & 1] ^= jh_load64(state->buffer + 8 * i);
 
     /*the bijective function E8 */
     E8(state);
 
     /*xor the 512-bit message with the second half of the 1024-bit hash state*/
     for (i = 0; i < 8; i++)
-        state->x[(8 + i) >> 1][(8 + i) & 1] ^= ((uint64 *)state->buffer)[i];
+        state->x[(8 + i) >> 1][(8 + i) & 1] ^= jh_load64(state->buffer + 8 * i);
 }
 
 /*before hashing a message, initialize the hash state as H0 */
