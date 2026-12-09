@@ -16,7 +16,7 @@ This repository contains the necessary files to compile the cryptography library
 
 * Node.js >= 20.x
 * C++
-* C# (via C++ shared library & P/Invoke)
+* C#
 * Native Javascript
 * WASM
 
@@ -25,7 +25,7 @@ This repository contains the necessary files to compile the cryptography library
 ### Dependencies
 
 * [Node.js](https://nodejs.org) >= +20.x LTS (or Node v22)
-* 
+  
 #### Linux
 
 ### Installation
@@ -65,58 +65,7 @@ cmake ..
 make -j
 ```
 
-The static library will be built as `libzentcash-crypto.a` in the build folder.
-
-##### Ubuntu, using Clang
-
-```bash
-sudo add-apt-repository ppa:ubuntu-toolchain-r/test -y
-wget -O - https://apt.llvm.org/llvm-snapshot.gpg.key | sudo apt-key add -
-```
-
-You need to modify the below command for your version of ubuntu - see https://apt.llvm.org/
-
-* Ubuntu 18.04 (Bionic)
-- `sudo add-apt-repository "deb https://apt.llvm.org/bionic/ llvm-toolchain-bionic 6.0 main"`
-
-```bash
-sudo apt-get update
-sudo apt-get install aptitude -y
-sudo aptitude install -y -o Aptitude::ProblemResolver::SolutionCost='100*canceled-actions,200*removals'
-sudo aptitude install build-essential clang-6.0 libstdc++-7-dev git cmake
-export CC=clang-6.0
-export CXX=clang++-6.0
-git clone -b master --single-branch https://github.com/ZentCashFoundation/zentcash-crypto
-cd zentcash-crypto
-mkdir build
-cd build
-cmake ..
-make -j
-```
-
-The following library files will be created in the `build` folder:
-
-* `libzentcash-crypto-static.a`
-
-##### Generic Linux
-
-Ensure you have the dependencies listed above.
-
-If you want to use clang, ensure you set the environment variables `CC` and `CXX`.
-See the ubuntu instructions for an example.
-
-```bash
-git clone -b master --single-branch https://github.com/ZentCashFoundation/zentcash-crypto
-cd zentcash-crypto
-mkdir build
-cd build
-cmake ..
-make -j
-```
-
-The following library files will be created in the `build` folder:
-
-* `libzentcash-crypto-static.a`
+The static library will be built as `libzentcash-crypto-static.a` in the build folder.
 
 #### OSX/Apple, using Clang
 
@@ -175,12 +124,12 @@ The following library files will be created in the `build/Release` folder:
 
 ### Prerequisites
 
-You will need the following packages: CMake (2.8 or higher), make, and git.
+You will need the following packages: CMake (3.10 or higher), make, and git.
 
 ### Compiling
 
 ```bash
-git clone -b master --single-branch https://github.com/ZentCashFoundation/zentcash-crypto
+git clone https://github.com/ZentCashFoundation/zentcash-crypto
 cd zentcash-crypto
 sudo bash ./build_js.sh
 ```
